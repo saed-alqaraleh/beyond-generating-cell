@@ -1,0 +1,4 @@
+-r requirements-replay.txt
+scipy==1.17.0
+numba==0.65.1
+matplotlib>=3.8,<4

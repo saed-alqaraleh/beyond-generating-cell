@@ -1,10 +1,12 @@
 cff-version: 1.2.0
-message: "Please cite the associated research article when using this software or its evaluation results."
-title: "Beyond the Generating Cell: Identifiability-Aware Set-Valued Evaluation for Text-to-Point-Cloud Localization"
+message: "Please cite this software version and the associated article when available."
+title: "Beyond the Designated Cell: Representation-Aware Evaluation for Text-to-Point-Cloud Localization"
 type: software
+version: "2.0.0"
 authors:
   - family-names: "Abdul Hafez"
     given-names: "A. H."
   - family-names: "Alqaraleh"
     given-names: "Saed"
 repository-code: "https://github.com/saed-alqaraleh/beyond-generating-cell"
+license: MIT

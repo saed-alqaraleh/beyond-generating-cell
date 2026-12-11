@@ -1,0 +1,21 @@
+{
+  "title": "Beyond the Designated Cell: Representation-Aware Evaluation for Text-to-Point-Cloud Localization",
+  "upload_type": "software",
+  "description": "Research software for representation-aware evaluation of text-to-point-cloud localization, including representation audits, finite-grid compatibility enumeration, structurally and geographically matched reference models, and frozen-evidence statistical replay.",
+  "creators": [
+    {
+      "name": "Abdul Hafez, A. H."
+    },
+    {
+      "name": "Alqaraleh, Saed"
+    }
+  ],
+  "version": "2.0.0",
+  "license": "mit",
+  "keywords": [
+    "text-to-point-cloud localization",
+    "representation-aware evaluation",
+    "matched null",
+    "reproducibility"
+  ]
+}
