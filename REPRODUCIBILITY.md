@@ -1,51 +1,40 @@
-# Reproducing the reported results
+# Reproducibility guide
 
-## Offline frozen-evidence evaluation
+## Frozen numerical verification
 
-**Environment:** Python 3.12 and the dependencies in `requirements.txt`. This mode runs on CPU and requires no original KITTI360Pose files.
+Run `python replay_v2.py --root /path/to/evidence` after installing `requirements-replay.txt`. The associated evidence archive includes compatibility matrices, aligned rankings, all retained reference graphs and bootstrap arrays. Use `python scripts/check_aggregates.py` for the lightweight check and `python bgc_query_level_analysis.py /path/to/evidence/other_evidence/BGC_Independent_Audit_Results.zip` for the representation-audit table replay.
 
-```bash
-python -m pip install -r requirements.txt
-python scripts/run_all_checks.py
-```
+## Upstream data
 
-`run_all_checks.py` performs archive reconstruction and integrity verification, checks the original source and frozen data, recalculates source and semantic Recall from the included ambiguous-cohort arrays, reconciles the tabulated null effects, and exercises the original unit and synthetic integration tests. The script terminates with an error on a failed check. An independent machine-readable report can be produced with:
+Obtain the KITTI360Pose and Toronto processed point-cloud data from the upstream [Text2Pos](https://github.com/mako443/Text2Pos-CVPR2022) and [Text2Loc++](https://github.com/anslt/Text2LocPP) distributions under their respective terms. Each raw-data root contains `cells/` and `poses/` with the corresponding benchmark pickle files. Only trusted upstream pickle files should be loaded. Dataset fingerprints are recorded in the numerical evidence. No raw dataset or pretrained weights are included.
 
 ```bash
-python scripts/verify_release.py --report verification_report.json
+python -m pip install -r requirements-experiments.txt
+python bgc_independent_source_audit.py --root /path/to/KITTI360Pose --out /path/to/audit
+python candidate_validation/bgc_candidate_validation.py --root /path/to/KITTI360Pose --out /path/to/compatibility --mode full --chunk-size 8
+python toronto/replicate_toronto.py --root /path/to/Toronto --out /path/to/toronto_audit
+python bgc_followup/validate_cases.py --root /path/to/KITTI360Pose --plan /path/to/evidence/bgc_followup/case_plan.json --out /path/to/cases
 ```
 
-The score archive under `results/controlled_and_generator/jobs/template_analysis_primary/` is assembled from byte-verified chunks by `scripts/restore_large_archive.py`. Both the part checksums and reconstructed output checksum are checked before the file is used. The integrity manifest is maintained separately at `provenance/frozen_artifact_sha256.csv`.
-
-## Experimental modules
-
-| Module | Purpose |
-| --- | --- |
-| `src/kpose_diagnostics/` | Spatial geometry, generator agreement, exact-input multiplicity, compatible-set computation and controlled experiment drivers |
-| `src/article_evidence/` | Controlled factorial analysis, scheduled execution and resumable experimental tasks |
-| `src/source_matched_null/` | Source-membership-matched bipartite switch-chain sampling and statistical inference |
-| `scripts/verify_release.py` | Independent query-aligned frozen-data and table checks |
-| `scripts/check_manuscript_alignment.py` | Comparison of LaTeX numerical tables with archived result values |
-| `scripts/run_historical.py` | Prepared-data replay of the archived experimental pipeline |
-
-## Prepared-data replay
-
-The generator and controlled-study runners require the original prepared KITTI360Pose data, with `cells/` and `poses/` subdirectories. To replay the archived two-track experiment, stage the verified source and create a durable output directory:
+To independently verify the Toronto audit tables and pose annotations (requires the authorized original Toronto pose pickle):
 
 ```bash
-python scripts/run_historical.py core-tests --stage /path/to/staged
-python scripts/run_historical.py executor-tests --stage /path/to/staged
-python scripts/run_historical.py plan --stage /path/to/staged --dataset /path/to/prepared --out /path/to/output
-python scripts/run_historical.py track --stage /path/to/staged --out /path/to/output --track 0
-python scripts/run_historical.py track --stage /path/to/staged --out /path/to/output --track 1
-python scripts/run_historical.py status --stage /path/to/staged --out /path/to/output
-python scripts/run_historical.py finalize --stage /path/to/staged --out /path/to/output
+python bgc_verify_toronto.py --results /path/to/evidence/other_evidence/BGC_Toronto_External_Results.zip --poses /path/to/Toronto/poses/toronto.pkl --out /path/to/toronto_verification.json
 ```
 
-The two tracks may execute in separate environments while sharing a persistent output directory. A stopped track may be restarted with the same command; completed stages are checked against their saved signatures. These commands do not download KITTI360Pose, train public baselines, or infer Text2Loc++ rankings.
+## Statistical generation
 
-For Colab, use `notebooks/10_Historical_Article_Track_0.ipynb` and `notebooks/10_Historical_Article_Track_1.ipynb`. `notebooks/00_Verify_Frozen_Evidence.ipynb` provides the dataset-independent validation path.
+The portable input adapter reads the verified aligned frozen rankings instead of the original inference bundles. The refined-planar sampler can be rerun using:
 
-## Interpretation of verification
+```bash
+python bgc_revised_matched_null.py --full /path/to/evidence/BGC_Full_Candidate_Validation_Results.zip --rankings /path/to/evidence/full_frozen_rankings.npz --out /path/to/p61_run
+```
 
-Recalculated metrics from frozen predictions establish evaluation reproducibility and preserve the original model outputs. Regenerating the model predictions themselves requires upstream checkpoints and the native training/inference environments. The frozen Text2Loc++ extension provides statistical tables and derived query-level probabilities but not the original complete candidate-ranking matrix.
+The follow-up driver reuses the archived P61 reference captures, generates the remaining structural and initial geographic captures, and computes the corresponding bootstrap. The refined geographic driver then applies the local/global proposal mixture. These commands require an empty output directory for the first driver and a C++17 compiler:
+
+```bash
+python bgc_followup/run.py --evidence /path/to/evidence --out /path/to/new_run
+python bgc_followup/rerun_geo.py --evidence /path/to/evidence --out /path/to/new_run
+```
+
+The original and refined geographic diagnostic results are distinguished in the evidence documentation. The numerical replay, not rerunning stochastic generation, is the reference verification of the reported contrasts. See `bgc_followup/PROTOCOL.md` and `bgc_followup/GEO_AMENDMENT.md` for the experimental design. The distribution source hashes and original execution hashes are distinguished in `provenance/source_distribution.json`.

@@ -1,0 +1,57 @@
+{
+  "bgc_independent_source_audit.py": {
+    "executed_sha256": "dc139e82e8db56496611bd8128106d27b93b27fb0f8b32cd263c2a91396d170d",
+    "distributed_sha256": "abeadc7842df6db90294cbd20ee36411306a62a8ec056cf07d756beb563725c6",
+    "change": "Documentation-only path normalization"
+  },
+  "replay_v2.py": {
+    "executed_sha256": "31ee09ac9f0a8461d35c1c022b668cbc0f8229360736e81cacc80850573d693d",
+    "distributed_sha256": "dbaf38ba67ac0b11dfaee6ede7e560e9da29352f67a28e2a8557d5a909197d69",
+    "change": "Documentation-only path normalization"
+  },
+  "candidate_validation/bgc_independent_source_audit.py": {
+    "executed_sha256": "dc139e82e8db56496611bd8128106d27b93b27fb0f8b32cd263c2a91396d170d",
+    "distributed_sha256": "abeadc7842df6db90294cbd20ee36411306a62a8ec056cf07d756beb563725c6",
+    "change": "Documentation-only path normalization"
+  },
+  "bgc_followup/bgc_independent_source_audit.py": {
+    "executed_sha256": "dc139e82e8db56496611bd8128106d27b93b27fb0f8b32cd263c2a91396d170d",
+    "distributed_sha256": "abeadc7842df6db90294cbd20ee36411306a62a8ec056cf07d756beb563725c6",
+    "change": "Documentation-only path normalization"
+  },
+  "toronto/audit_core.py": {
+    "executed_sha256": "e8163d385e5bf39367c7bc6058cf0dec8298b2a8dd2be03a999c53887cf39b40",
+    "distributed_sha256": "465d0d625a97bd56e23278dd5502ad59e24b305b0ea1b1aa78f62a31e0a3273e",
+    "change": "Documentation-only path normalization"
+  },
+  "bgc_revised_matched_null.py": {
+    "executed_sha256": "fea32c432e6c1b2b853338fe61266083c7b1001adff735e280ba36aadb600343",
+    "distributed_sha256": "81c18d0eebb99e241d61ffa85754433ecc11c6cf4fe65272972e73cb6eb06b45",
+    "change": "Portable aligned-input loader; sampling and inference routines retained"
+  },
+  "bgc_followup/run.py": {
+    "executed_sha256": "a479442ed2ac7b123bc83c2de8f3580186436a6af5a221e0d39f40e2b87375f3",
+    "distributed_sha256": "3bc95ccbf95b3c9f39007896df6a9aa93f68098954101892c415dd4ea58df63f",
+    "change": "Portable paths, input adapter and compiler invocation"
+  },
+  "bgc_followup/rerun_geo.py": {
+    "executed_sha256": "c01b895a46207126b7030accf0231687a99859dc4b915dc6aeae7fd6102fea36",
+    "distributed_sha256": "dc5e1edbc6a83ab737da08ae5ecb2045922c3773988aae220b4d8d04bf73fc59",
+    "change": "Portable paths and compiler invocation"
+  },
+  "bgc_followup/select_cases.py": {
+    "executed_sha256": "50cab76e68f52ed1328fea437386e0f9d723833df8966d2fbf903bef8754d1f6",
+    "distributed_sha256": "8d67df6ef3f28a083a5d06e3a66d87a380ec7aa7db1334c10580e9035dfb7d25",
+    "change": "Portable frozen-evidence paths"
+  },
+  "bgc_followup/verify_pose_records.py": {
+    "executed_sha256": "d47b48bdaa917d942194066c6dd7ad0963ca37b1ac58996cee6b00c1b6792c8b",
+    "distributed_sha256": "2d768d368342a93ceb9fea0aca5f79c7717ea8e046f3fa133bd8f21821ac99a0",
+    "change": "Portable pose and evidence paths"
+  },
+  "bgc_verify_toronto.py": {
+    "executed_sha256": "ffb9cc2bcc2abbeb454079b58ab574e7301e25d6e7155b49ea9d90f25a80ec77",
+    "distributed_sha256": "f25fe438aaa08e331666eaafbaa8a05bd8140deb3f4130176e6c9a86a5adca0a",
+    "change": "Portable source verification accepts either distributed sources and recorded normalization mapping or original executed source bytes"
+  }
+}

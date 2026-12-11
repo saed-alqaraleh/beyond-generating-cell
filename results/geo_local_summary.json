@@ -1,0 +1,8 @@
+{
+  "critical9": 1.3318436463464527,
+  "critical54": 2.1010971562290455,
+  "all_capture_checks": true,
+  "max_rhat": 1.005233361699957,
+  "min_ess": 892.5460245230012,
+  "gate": true
+}
