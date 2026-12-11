@@ -1,4 +1,5 @@
 # Beyond the Designated Cell
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25097897.svg)](https://doi.org/10.5281/zenodo.25097897)
 
 **Representation-Aware Evaluation for Text-to-Point-Cloud Localization**
 
